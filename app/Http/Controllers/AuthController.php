@@ -18,7 +18,14 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect('/dashboard');
+
+            $user = Auth::user();
+
+            if ($user->role === 'admin' || $user->role === 'superadmin') {
+                return redirect()->intended('/admin/dashboard');
+            }
+
+            return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors(['email' => 'Email atau password salah.']);
@@ -45,6 +52,9 @@ class AuthController extends Controller
 
         Auth::login($user);
 
+        if ($user->role === 'admin' || $user->role === 'superadmin') {
+            return redirect('/admin/dashboard');
+        }
         return redirect('/dashboard');
     }
 

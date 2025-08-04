@@ -1,160 +1,56 @@
+{{-- resources/views/layouts/base.blade.php --}}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Mega Able bootstrap admin template by codedthemes </title>
-    <!-- HTML5 Shim and Respond.js IE10 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 10]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-      <![endif]-->
-      <!-- Meta -->
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-      <meta name="description" content="Mega Able Bootstrap admin template made using Bootstrap 4 and it has huge amount of ready made feature, UI components, pages which completely fulfills any dashboard needs." />
-      <meta name="keywords" content="bootstrap, bootstrap admin template, admin theme, admin dashboard, dashboard template, admin template, responsive" />
-      <meta name="author" content="codedthemes" />
-      <!-- Favicon icon -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Platform Pelaporan Kekerasan Seksual Pesantren Nurul Huda" />
+    <meta name="author" content="Universitas Garut" />
+    <title>Aplikasi Pengaduan Pesantren</title>
 
-      <link rel="icon" href="{{ asset('static/assets/images/favicon.ico')}}" type="image/x-icon">
-      <!-- Google font-->     
-      <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
-      <!-- Required Fremwork -->
-      <link rel="stylesheet" type="text/css" href="{{ asset('static/assets/css/bootstrap/css/bootstrap.min.css')}}">
-      <!-- waves.css -->
-      <link rel="stylesheet" href="{{ asset('static/assets/pages/waves/css/waves.min.css')}}" type="text/css" media="all">
-      <!-- themify-icons line icon -->
-      <link rel="stylesheet" type="text/css" href="{{ asset('static/assets/icon/themify-icons/themify-icons.css')}}">
-      <!-- ico font -->
-      <link rel="stylesheet" type="text/css" href="{{ asset('static/assets/icon/icofont/css/icofont.css')}}">
-      <!-- Font Awesome -->
-      <link rel="stylesheet" type="text/css" href="{{ asset('static/assets/icon/font-awesome/css/font-awesome.min.css')}}">
-      <!-- Style.css -->
-      <link rel="stylesheet" type="text/css" href="{{ asset('static/assets/css/style.css')}}">
-  </head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-  <body themebg-pattern="theme1">
-  <!-- Pre-loader start -->
-  <div class="theme-loader">
-      <div class="loader-track">
-          <div class="preloader-wrapper">
-              <div class="spinner-layer spinner-blue">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-              <div class="spinner-layer spinner-red">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-            
-              <div class="spinner-layer spinner-yellow">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-            
-              <div class="spinner-layer spinner-green">
-                  <div class="circle-clipper left">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="gap-patch">
-                      <div class="circle"></div>
-                  </div>
-                  <div class="circle-clipper right">
-                      <div class="circle"></div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-  <!-- Pre-loader end -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <section class="login-block">
-        <!-- Container-fluid starts -->
+    {{-- Style kustom untuk tema hijau --}}
+    <style>
+        :root {
+            --bs-primary: #198754; /* Warna hijau Bootstrap */
+            --bs-primary-rgb: 25, 135, 84;
+            --bs-link-color-rgb: 25, 135, 84;
+            --bs-link-hover-color-rgb: 20, 108, 67;
+        }
+        .btn-primary {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+        }
+        .bg-light-gray {
+             background-color: #f8f9fa;
+        }
+        .footer {
+            background-color: #212529;
+            color: white;
+        }
+        .feature-card {
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+
+    @stack('styles')
+</head>
+<body>
+
+    <main>
         @yield('content')
-        <!-- end of container-fluid -->
-    </section>
-    <!-- Warning Section Starts -->
-    <!-- Older IE warning message -->
-    <!--[if lt IE 10]>
-<div class="ie-warning">
-    <h1>Warning!!</h1>
-    <p>You are using an outdated version of Internet Explorer, please upgrade <br/>to any of the following web browsers to access this website.</p>
-    <div class="iew-container">
-        <ul class="iew-download">
-            <li>
-                <a href="http://www.google.com/chrome/">
-                    <img src="static/assets/images/browser/chrome.png" alt="Chrome">
-                    <div>Chrome</div>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.mozilla.org/en-US/firefox/new/">
-                    <img src="static/assets/images/browser/firefox.png" alt="Firefox">
-                    <div>Firefox</div>
-                </a>
-            </li>
-            <li>
-                <a href="http://www.opera.com">
-                    <img src="static/assets/images/browser/opera.png" alt="Opera">
-                    <div>Opera</div>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.apple.com/safari/">
-                    <img src="static/assets/images/browser/safari.png" alt="Safari">
-                    <div>Safari</div>
-                </a>
-            </li>
-            <li>
-                <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">
-                    <img src="static/assets/images/browser/ie.png" alt="">
-                    <div>IE (9 & above)</div>
-                </a>
-            </li>
-        </ul>
-    </div>
-    <p>Sorry for the inconvenience!</p>
-</div>
-<![endif]-->
-<!-- Warning Section Ends -->
-<!-- Required Jquery -->
-    <script type="text/javascript" src="{{ asset('static/assets/js/jquery/jquery.min.js')}}"></script>     <script type="text/javascript" src="{{ asset('static/assets/js/jquery-ui/jquery-ui.min.js')}} "></script>     <script type="text/javascript" src="{{ asset('static/assets/js/popper.js/popper.min.js')}}"></script>     <script type="text/javascript" src="{{ asset('static/assets/js/bootstrap/js/bootstrap.min.js')}} "></script>
-<!-- waves js -->
-<script src="{{ asset('static/assets/pages/waves/js/waves.min.js')}}"></script>
-<!-- jquery slimscroll js -->
-<script type="text/javascript" src="{{ asset('static/assets/js/jquery-slimscroll/jquery.slimscroll.js')}} "></script>
-<!-- modernizr js -->
-    <script type="text/javascript" src="{{ asset('static/assets/js/SmoothScroll.js')}}"></script>     
-    <script src="{{ asset('static/assets/js/jquery.mCustomScrollbar.concat.min.js')}} "></script>
-<!-- i18next.min.js -->
-<script type="text/javascript" src="{{ asset('bower_components/i18next/js/i18next.min.js')}}"></script>
-<script type="text/javascript" src="{{ asset('bower_components/i18next-xhr-backend/js/i18nextXHRBackend.min.js')}}"></script>
-<script type="text/javascript" src="{{ asset('bower_components/i18next-browser-languagedetector/js/i18nextBrowserLanguageDetector.min.js')}}"></script>
-<script type="text/javascript" src="{{ asset('bower_components/jquery-i18next/js/jquery-i18next.min.js')}}"></script>
-<script type="text/javascript" src="{{ asset('static/assets/js/common-pages.js')}}"></script>
-</body>
+    </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    @stack('scripts')
+</body>
 </html>

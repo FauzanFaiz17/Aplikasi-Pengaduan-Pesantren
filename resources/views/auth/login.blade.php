@@ -1,73 +1,52 @@
+{{-- resources/views/auth/login.blade.php --}}
 @extends('layouts.base')
 
-
 @section('content')
+<div class="container">
+    <div class="row justify-content-center align-items-center vh-100">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <img src="https://via.placeholder.com/150x40.png?text=Logo+Pesantren" alt="Logo" class="mb-3" style="height: 40px;">
+                        <h3 class="fw-bold">Login Akun</h3>
+                        <!-- <p class="text-muted">Selamat datang kembali!</p> -->
+                    </div>
 
-        <!-- Container-fluid starts -->
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12">
-                    <!-- Authentication card start -->
+                    {{-- Menampilkan pesan error jika ada --}}
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            Email atau password salah.
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Alamat Email</label>
+                            <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input id="password" type="password" class="form-control" name="password" required autocomplete="current-password">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Login
+                            </button>
+                        </div>
+                    </form>
                     
-                        <form class="md-float-material form-material" method="POST" action="/login">
-                            @csrf
-                            <div class="text-center">
-                                <img src="{{ asset('static/assets/images/logo.png')}}" alt="logo.png">
-                            </div>
-                            <div class="auth-box card">
-                                <div class="card-block">
-                                    <div class="row m-b-20">
-                                        <div class="col-md-12">
-                                            <h3 class="text-center">Sign In</h3>
-                                        </div>
-                                    </div>
-                                    <div class="form-group form-primary">
-                                        <input class="form-control" type="email" name="email" required>
-                                        <span class="form-bar"></span>
-                                        <label class="float-label">Your Email Address</label>
-                                    </div>
-                                    <div class="form-group form-primary">
-                                        <input class="form-control" type="password" name="password" required>
-                                        <span class="form-bar"></span>
-                                        <label class="float-label">Password</label>
-                                    </div>
-                                    <div class="row m-t-25 text-left">
-                                        <div class="col-12">
-                                            <div class="checkbox-fade fade-in-primary d-">
-                                                <label>
-                                                    <input type="checkbox" value="">
-                                                    <span class="cr"><i class="cr-icon icofont icofont-ui-check txt-primary"></i></span>
-                                                    <span class="text-inverse">Remember me</span>
-                                                </label>
-                                            </div>
-                                            <div class="forgot-phone text-right f-right">
-                                                <a href="#" class="text-right f-w-600"> Forgot Password?</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row m-t-30">
-                                        <div class="col-md-12">
-                                            <button type="submit" class="btn btn-primary btn-md btn-block waves-effect waves-light text-center m-b-20">Sign in</button>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <div class="row">
-                                        <div class="col-md-10">
-                                            <p class="text-inverse text-left m-b-0">Thank you.</p>
-                                            <p class="text-inverse text-left"><a href="index.html"><b>Back to website</b></a></p>
-                                        </div>
-                                        <div class="col-md-2">
-                                            <img src="assets/images/auth/Logo-small-bottom.png" alt="small-logo.png">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                        <!-- end of form -->
+                    {{-- Link pendaftaran dihapus dan diganti pesan bantuan --}}
+                    <div class="text-center mt-3">
+                       <small class="text-muted">Tidak bisa login? Hubungi Pengelola Sistem.<br>
+                       <a href="/" style="text-decoration: underline;">← Kembali ke Beranda</a></small>
+                    </div>
                 </div>
-                <!-- end of col-sm-12 -->
             </div>
-            <!-- end of row -->
         </div>
-        <!-- end of container-fluid -->
-    @endsection
+    </div>
+</div>
+@endsection
